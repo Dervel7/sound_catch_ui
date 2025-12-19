@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "name": "Thlemaxos",
+    "surname": "Kalamatas",
+    "email": "tkal@example.com",
+    "role": "SuperAdmin"
+  },
+  {
+    "id": 2,
+    "name": "John",
+    "surname": "Doe",
+    "email": "john.doe@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 3,
+    "name": "Jane",
+    "surname": "Smith",
+    "email": "jane.smith@example.com",
+    "role": "Admin"
+  },
+  {
+    "id": 4,
+    "name": "Michael",
+    "surname": "Johnson",
+    "email": "michael.johnson@example.com",
+    "role": "User"
+  },
+  {
+    "id": 5,
+    "name": "Emily",
+    "surname": "Williams",
+    "email": "emily.williams@example.com",
+    "role": "User"
+  },
+  {
+    "id": 6,
+    "name": "David",
+    "surname": "Brown",
+    "email": "david.brown@example.com",
+    "role": "User"
+  },
+  {
+    "id": 7,
+    "name": "Sarah",
+    "surname": "Davis",
+    "email": "sarah.davis@example.com",
+    "role": "User"
+  },
+  {
+    "id": 8,
+    "name": "Robert",
+    "surname": "Miller",
+    "email": "robert.miller@example.com",
+    "role": "Guest"
+  },
+  {
+    "id": 9,
+    "name": "Lisa",
+    "surname": "Wilson",
+    "email": "lisa.wilson@example.com",
+    "role": "Guest"
+  },
+  {
+    "id": 10,
+    "name": "James",
+    "surname": "Moore",
+    "email": "james.moore@example.com",
+    "role": "Guest"
+  },
+  {
+    "id": 11,
+    "name": "Maria",
+    "surname": "Taylor",
+    "email": "maria.taylor@example.com",
+    "role": "User"
+  }
+]
