@@ -75,6 +75,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import type { FormInstance, FormRules } from 'element-plus'
 import { User, Lock, VideoCamera } from '@element-plus/icons-vue'
+import { handlePost } from '@/utils/api'
 
 const router = useRouter()
 const loginFormRef = ref<FormInstance>()
@@ -108,38 +109,35 @@ const navigateToSignup = () => {
 const handleLogin = async () => {
   if (!loginFormRef.value) return
 
-  await loginFormRef.value.validate((valid, fields) => {
+  await loginFormRef.value.validate(async (valid, fields) => {
     if (valid) {
       loading.value = true
       
-      // Check credentials
-      setTimeout(() => {
-        loading.value = false
+      // Make POST request to login API using handlePost utility
+      const response = await handlePost('/api/login', {
+        username: loginForm.username,
+        password: loginForm.password
+      })
+      
+      loading.value = false
+      
+      if (response.success && response.data) {
+        // Store user data
+        localStorage.setItem('currentUser', JSON.stringify(response.data.user || {
+          name: loginForm.username,
+          role: response.data.role || 'User'
+        }))
         
-        // Check against saved users first
-        const savedUsers = JSON.parse(localStorage.getItem('appUsers') || '[]')
-        const user = savedUsers.find((u: any) => 
-          (u.username === loginForm.username || u.email === loginForm.username) && 
-          u.password === loginForm.password
-        )
-        
-        // Fallback to default user
-        if (user || (loginForm.username === 'tkal' && loginForm.password === '1234qwer')) {
-          const userData = user ? {
-            name: user.username,
-            role: user.role
-          } : {
-            name: loginForm.username,
-            role: 'SuperAdmin'
-          }
-          localStorage.setItem('currentUser', JSON.stringify(userData))
-          
-          ElMessage.success('Login successful!')
-          router.push('/dashboard')
-        } else {
-          ElMessage.error('Invalid username/email or password')
+        // Store token if provided
+        if (response.data.token) {
+          localStorage.setItem('authToken', response.data.token)
         }
-      }, 1000)
+        
+        ElMessage.success('Login successful!')
+        router.push('/dashboard')
+      } else {
+        ElMessage.error(response.error || 'Failed to connect to server. Please try again.')
+      }
     } else {
       // Show specific error messages for each field
       if (fields?.username) {
